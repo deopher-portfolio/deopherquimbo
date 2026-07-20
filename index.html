@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deopher Quimbo — Information Systems Student & Aspiring Systems Analyst</title>
+
+  <meta name="description" content="Portfolio of Deopher T. Quimbo, an Information Systems student in Davao City, Philippines, specializing in systems analysis, data organization, and software development." />
+  <meta name="keywords" content="Deopher Quimbo, Information Systems, Systems Analyst, Davao City, Portfolio, Student Developer, Davao Del Norte State College" />
+  <meta name="author" content="Deopher T. Quimbo" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Deopher Quimbo — Information Systems Student" />
+  <meta property="og:description" content="Systems analysis, data organization, and problem-solving — portfolio of an Information Systems student from Davao City, Philippines." />
+  <meta property="og:image" content="assets/img/og-cover.svg" />
+  <meta property="og:url" content="https://deopherquimbo.github.io/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Deopher Quimbo — Information Systems Student" />
+  <meta name="twitter:description" content="Systems analysis, data organization, and problem-solving — portfolio of an Information Systems student from Davao City, Philippines." />
+  <meta name="twitter:image" content="assets/img/og-cover.svg" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="canonical" href="https://deopherquimbo.github.io/" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- AOS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Deopher T. Quimbo",
+    "jobTitle": "Information Systems Student",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Davao City",
+      "addressCountry": "PH"
+    },
+    "email": "mailto:qdeopher@gmail.com",
+    "alumniOf": "Davao Del Norte State College"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Scroll progress -->
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <!-- Page loader -->
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <svg class="loader-node" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="4" class="node n1"/>
+        <circle cx="20" cy="30" r="3" class="node n2"/>
+        <circle cx="80" cy="30" r="3" class="node n3"/>
+        <circle cx="20" cy="70" r="3" class="node n4"/>
+        <circle cx="80" cy="70" r="3" class="node n5"/>
+        <line x1="50" y1="50" x2="20" y2="30" class="edge"/>
+        <line x1="50" y1="50" x2="80" y2="30" class="edge"/>
+        <line x1="50" y1="50" x2="20" y2="70" class="edge"/>
+        <line x1="50" y1="50" x2="80" y2="70" class="edge"/>
+      </svg>
+      <span class="loader-text">compiling<span class="dots">...</span></span>
+    </div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div class="cursor-dot" id="cursorDot"></div>
+  <div class="cursor-ring" id="cursorRing"></div>
+
+  <!-- Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="logo" aria-label="Home">
+        <span class="logo-bracket">&lt;</span>DQ<span class="logo-bracket">/&gt;</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#resume" class="nav-link">Resume</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="home">
+    <canvas id="networkCanvas" class="network-canvas" aria-hidden="true"></canvas>
+    <div class="hero-glow"></div>
+
+    <div class="hero-content">
+      <p class="hero-eyebrow" data-aos="fade-up">Systems Analysis &middot; Davao City, PH</p>
+      <h2 class="hero-hi" data-aos="fade-up" data-aos-delay="80">Hi, I'm</h2>
+      <h1 class="hero-name" data-aos="fade-up" data-aos-delay="160">DEOPHER QUIMBO</h1>
+      <div class="hero-typed-wrap" data-aos="fade-up" data-aos-delay="240">
+        <span class="typed-prefix">I'm becoming a</span>
+        <span id="typed" class="typed-text"></span><span class="typed-cursor">|</span>
+      </div>
+
+      <div class="hero-actions" data-aos="fade-up" data-aos-delay="320">
+        <a href="#projects" class="btn btn-primary">
+          <span>View Portfolio</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="assets/files/resume.pdf" download class="btn btn-ghost">
+          <span>Download CV</span>
+          <i class="fa-solid fa-download"></i>
+        </a>
+        <a href="#contact" class="btn btn-outline">
+          <span>Contact Me</span>
+        </a>
+      </div>
+
+      <div class="hero-socials" data-aos="fade-up" data-aos-delay="400">
+        <a href="mailto:qdeopher@gmail.com" aria-label="Email" class="social-icon"><i class="fa-solid fa-envelope"></i></a>
+        <a href="tel:09912968924" aria-label="Phone" class="social-icon"><i class="fa-solid fa-phone"></i></a>
+        <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub" class="social-icon"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-icon"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </div>
+
+    <a href="#about" class="scroll-cue" aria-label="Scroll down">
+      <span class="scroll-cue-dot"></span>
+    </a>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="section about" id="about">
+    <div class="container about-grid">
+      <div class="about-visual" data-aos="fade-right">
+        <div class="about-frame">
+          <svg viewBox="0 0 320 320" class="about-illustration" aria-hidden="true">
+            <defs>
+              <linearGradient id="gradA" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2563EB"/>
+                <stop offset="100%" stop-color="#06B6D4"/>
+              </linearGradient>
+            </defs>
+            <rect x="40" y="40" width="240" height="240" rx="24" fill="none" stroke="url(#gradA)" stroke-width="1.5" opacity="0.5"/>
+            <rect x="70" y="90" width="180" height="26" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38BDF8" stroke-width="1"/>
+            <rect x="70" y="130" width="130" height="26" rx="6" fill="rgba(37,99,235,0.14)" stroke="#2563EB" stroke-width="1"/>
+            <rect x="70" y="170" width="150" height="26" rx="6" fill="rgba(6,182,212,0.12)" stroke="#06B6D4" stroke-width="1"/>
+            <circle cx="230" cy="230" r="30" fill="none" stroke="#38BDF8" stroke-width="1.5" opacity="0.8"/>
+            <path d="M230 214v32M214 230h32" stroke="#38BDF8" stroke-width="1.5"/>
+            <circle cx="95" cy="230" r="6" fill="#2563EB"/>
+            <circle cx="125" cy="230" r="6" fill="#38BDF8"/>
+            <circle cx="155" cy="230" r="6" fill="#06B6D4"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="about-copy">
+        <p class="eyebrow" data-aos="fade-up">About</p>
+        <h2 class="section-title" data-aos="fade-up" data-aos-delay="60">Turning process into structure</h2>
+        <p class="about-text" data-aos="fade-up" data-aos-delay="120">
+          I'm a Bachelor of Science in Information Systems student with a strong interest in
+          systems analysis, data organization, and software development. I like taking a messy,
+          real-world process and mapping it into something a computer — and the people who use it —
+          can actually work with. I'm continuously learning new tools and looking for ways technology
+          can solve everyday problems.
+        </p>
+
+        <div class="stats-grid" data-aos="fade-up" data-aos-delay="180">
+          <div class="stat-card">
+            <span class="stat-value">2024</span>
+            <span class="stat-label">Started BSIS</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">6</span>
+            <span class="stat-label">Concept Projects</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">Full&nbsp;Stack</span>
+            <span class="stat-label">Currently Learning</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">IS</span>
+            <span class="stat-label">Core Focus</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section class="section education" id="education">
+    <div class="container">
+      <p class="eyebrow center" data-aos="fade-up">Education</p>
+      <h2 class="section-title center" data-aos="fade-up" data-aos-delay="60">Academic Timeline</h2>
+
+      <div class="timeline">
+        <div class="timeline-line" aria-hidden="true"></div>
+
+        <div class="timeline-item" data-aos="fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">2024 — Present</span>
+            <h3>Bachelor of Science in Information Systems</h3>
+            <p>Davao Del Norte State College</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">Graduated 2024</span>
+            <h3>Senior High School</h3>
+            <p>Gabriel Taborin College of Davao</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">Graduated 2022</span>
+            <h3>Junior High School</h3>
+            <p>A. L Navarro National High School</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-aos="fade-up">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">Graduated 2018</span>
+            <h3>Elementary</h3>
+            <p>Alfredo A. Aledia Elementary School</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="section skills" id="skills">
+    <div class="container">
+      <p class="eyebrow center" data-aos="fade-up">Skills</p>
+      <h2 class="section-title center" data-aos="fade-up" data-aos-delay="60">What I Bring to the Table</h2>
+
+      <div class="skills-grid">
+        <div class="skill-card" data-aos="fade-up" data-tilt>
+          <div class="skill-icon"><i class="fa-solid fa-code"></i></div>
+          <h3>Programming</h3>
+          <div class="skill-bar"><span data-width="55"></span></div>
+          <p class="skill-note">Basic Programming</p>
+        </div>
+
+        <div class="skill-card" data-aos="fade-up" data-aos-delay="80" data-tilt>
+          <div class="skill-icon"><i class="fa-solid fa-diagram-project"></i></div>
+          <h3>Information Systems</h3>
+          <div class="skill-bar"><span data-width="80"></span></div>
+          <p class="skill-note">Systems Analysis &middot; System Design &middot; Data Management</p>
+        </div>
+
+        <div class="skill-card" data-aos="fade-up" data-aos-delay="160" data-tilt>
+          <div class="skill-icon"><i class="fa-solid fa-people-group"></i></div>
+          <h3>Soft Skills</h3>
+          <div class="skill-bar"><span data-width="90"></span></div>
+          <p class="skill-note">Critical Thinking &middot; Problem Solving &middot; Attention to Detail &middot; Communication &middot; Teamwork</p>
+        </div>
+
+        <div class="skill-card" data-aos="fade-up" data-aos-delay="240" data-tilt>
+          <div class="skill-icon"><i class="fa-solid fa-display"></i></div>
+          <h3>Digital Skills</h3>
+          <div class="skill-bar"><span data-width="85"></span></div>
+          <p class="skill-note">Microsoft Office &middot; Google Workspace &middot; Computer Literacy</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="section projects" id="projects">
+    <div class="container">
+      <p class="eyebrow center" data-aos="fade-up">Projects</p>
+      <h2 class="section-title center" data-aos="fade-up" data-aos-delay="60">Concept Builds</h2>
+      <p class="section-sub center" data-aos="fade-up" data-aos-delay="100">
+        Systems designed to practice analysis, database structure, and real workflow problems.
+        Placeholders while my first client work ships.
+      </p>
+
+      <div class="projects-grid">
+
+        <article class="project-card" data-aos="fade-up" data-tilt>
+          <div class="project-thumb" data-icon="fa-solid fa-user-graduate"></div>
+          <div class="project-body">
+            <span class="project-tag">Information Systems</span>
+            <h3>Student Management System</h3>
+            <p>Centralizes enrollment, grades, and student records with role-based access for staff and faculty.</p>
+            <div class="project-tech">
+              <span>PHP</span><span>MySQL</span><span>Bootstrap</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="proj-link">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a href="#" class="proj-link"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-aos="fade-up" data-aos-delay="80" data-tilt>
+          <div class="project-thumb" data-icon="fa-solid fa-boxes-stacked"></div>
+          <div class="project-body">
+            <span class="project-tag">Data Management</span>
+            <h3>Inventory System</h3>
+            <p>Tracks stock levels, reorder points, and warehouse movement with a simple analytics dashboard.</p>
+            <div class="project-tech">
+              <span>JavaScript</span><span>Node.js</span><span>SQLite</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="proj-link">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a href="#" class="proj-link"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-aos="fade-up" data-aos-delay="160" data-tilt>
+          <div class="project-thumb" data-icon="fa-solid fa-book"></div>
+          <div class="project-body">
+            <span class="project-tag">System Design</span>
+            <h3>Library Management System</h3>
+            <p>Handles cataloging, borrowing, and returns with automated due-date reminders.</p>
+            <div class="project-tech">
+              <span>Python</span><span>Flask</span><span>PostgreSQL</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="proj-link">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a href="#" class="proj-link"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-aos="fade-up" data-tilt>
+          <div class="project-thumb" data-icon="fa-solid fa-clipboard-check"></div>
+          <div class="project-body">
+            <span class="project-tag">Systems Analysis</span>
+            <h3>Attendance Monitoring System</h3>
+            <p>QR-based check-ins with real-time attendance reports for classrooms or teams.</p>
+            <div class="project-tech">
+              <span>React</span><span>Firebase</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="proj-link">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a href="#" class="proj-link"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-aos="fade-up" data-aos-delay="80" data-tilt>
+          <div class="project-thumb" data-icon="fa-solid fa-cash-register"></div>
+          <div class="project-body">
+            <span class="project-tag">Information Systems</span>
+            <h3>POS System</h3>
+            <p>Point-of-sale flow covering orders, receipts, and daily sales summaries for a small shop.</p>
+            <div class="project-tech">
+              <span>PHP</span><span>MySQL</span><span>JavaScript</span>
+            </div>
+            <div class="project-links">
+              <a href="#" class="proj-link">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a href="#" class="proj-link"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-aos="fade-up" data-aos-delay="160" data-tilt>
+          <div class="project-thumb" data-icon="fa-solid fa-globe"></div>
+          <div class="project-body">
+            <span class="project-tag">Web Development</span>
+            <h3>Portfolio Website</h3>
+            <p>This site — a hand-built, systems-inspired portfolio deployed on GitHub Pages.</p>
+            <div class="project-tech">
+              <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+            </div>
+            <div class="project-links">
+              <a href="#home" class="proj-link">Live Demo <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+              <a href="https://github.com/" target="_blank" rel="noopener" class="proj-link"><i class="fa-brands fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="section experience" id="experience">
+    <div class="container">
+      <p class="eyebrow center" data-aos="fade-up">Experience</p>
+      <h2 class="section-title center" data-aos="fade-up" data-aos-delay="60">Where I've Worked</h2>
+
+      <div class="exp-timeline">
+        <div class="exp-card" data-aos="fade-up">
+          <div class="exp-icon"><i class="fa-solid fa-warehouse"></i></div>
+          <div class="exp-content">
+            <h3>Stockman</h3>
+            <span class="exp-company">Maria Clara Resort</span>
+            <ul>
+              <li>Inventory monitoring</li>
+              <li>Organization</li>
+              <li>Warehouse support</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="exp-card" data-aos="fade-up" data-aos-delay="120">
+          <div class="exp-icon"><i class="fa-solid fa-route"></i></div>
+          <div class="exp-content">
+            <h3>Driver</h3>
+            <span class="exp-company">Lasang to Panabo City</span>
+            <ul>
+              <li>Time management</li>
+              <li>Customer service</li>
+              <li>Route planning</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESUME ============ -->
+  <section class="section resume" id="resume">
+    <div class="container resume-inner" data-aos="zoom-in">
+      <div class="resume-copy">
+        <p class="eyebrow">Resume</p>
+        <h2 class="section-title">Want the Full Picture?</h2>
+        <p class="about-text">Download a copy of my resume, or preview it right here before you reach out.</p>
+        <div class="resume-actions">
+          <a href="assets/files/resume.pdf" download class="btn btn-primary">
+            <span>Download Resume</span>
+            <i class="fa-solid fa-file-arrow-down"></i>
+          </a>
+          <a href="assets/files/resume.pdf" target="_blank" rel="noopener" class="btn btn-outline">
+            <span>Preview CV</span>
+            <i class="fa-solid fa-eye"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="section contact" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info" data-aos="fade-right">
+        <p class="eyebrow">Contact</p>
+        <h2 class="section-title">Let's Build Something</h2>
+        <p class="about-text">Open to internships, junior systems-analyst roles, and collaborative student projects.</p>
+
+        <ul class="contact-list">
+          <li><i class="fa-solid fa-envelope"></i><a href="mailto:qdeopher@gmail.com">qdeopher@gmail.com</a></li>
+          <li><i class="fa-solid fa-phone"></i><a href="tel:09912968924">0991 296 8924</a></li>
+          <li><i class="fa-solid fa-location-dot"></i><span>Davao City, Philippines</span></li>
+        </ul>
+
+        <div class="reference-card">
+          <span class="eyebrow small">Reference</span>
+          <p class="ref-name">Ranz Benegian</p>
+          <p class="ref-role">Owner — Ranz Photography</p>
+        </div>
+      </div>
+
+      <form class="contact-form" data-aos="fade-left" id="contactForm">
+        <div class="form-row">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" required />
+        </div>
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required />
+        </div>
+        <div class="form-row">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" placeholder="What's this about?" required />
+        </div>
+        <div class="form-row">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell me about the opportunity or project..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit">
+          <span>Send Message</span>
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a href="#home" class="logo footer-logo">
+        <span class="logo-bracket">&lt;</span>DQ<span class="logo-bracket">/&gt;</span>
+      </a>
+
+      <nav class="footer-nav">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="footer-socials">
+        <a href="mailto:qdeopher@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Deopher T. Quimbo. Built with HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.1.0/typed.umd.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.8.1/vanilla-tilt.min.js"></script>
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
